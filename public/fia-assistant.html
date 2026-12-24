@@ -904,6 +904,11 @@
 
       </div>
 
+            <button onclick="startMockTest()" style="width:100%;background:linear-gradient(135deg,#065f46,#10b981);color:#fff;border:none;border-radius:12px;padding:12px 10px;cursor:pointer;text-align:left;margin-bottom:14px;">
+        <div style="font-size:16px;margin-bottom:3px;">📝</div>
+        <div style="font-size:12px;font-weight:800;line-height:1.3;">Full Mock Test — 50 MCQs</div>
+        <div style="font-size:10px;opacity:0.85;margin-top:2px;">45 minute timer, tamam subjects mixed</div>
+      </button>
       <div style="font-size:10px;color:#8899b4;text-align:center;margin-bottom:10px;text-transform:uppercase;letter-spacing:1px;">— Ya topic choose karo —</div>
 
       <div id="catGrid" style="max-height:320px;overflow-y:auto;padding-right:4px;"></div>
@@ -983,9 +988,9 @@ const TOPIC_PROBABILITY = {
   math_percentage:   { pct: 82, label: "Percentage & Profit — Regular pattern" },
   math_work_speed:        { pct: 78, label: "Speed, Work & Time — Common in SI papers" },
   math_ratios:        { pct: 70, label: "Ratios & Averages — Medium chance" },
-  fia_establishment: { pct: 96, label: "FIA Act — NEW 2026, 10 free marks!" },
-  fia_powers:        { pct: 94, label: "FIA Powers — Critical for 2026 paper" },
-  fia_wings:         { pct: 88, label: "FIA Structure — High chance in 2026" },
+  fia_establishment: { pct: 96, label: "FIA Act — asaan marks!" },
+  fia_powers:        { pct: 94, label: "FIA Powers — Critical topic" },
+  fia_wings:         { pct: 88, label: "FIA Structure — High chance" },
 };
 
 const TOPICS = {
@@ -1631,9 +1636,9 @@ const TOPICS = {
 
   // ---------- FIA ACT 1975 (3 topics, 25 each) ----------
   fia_establishment: {
-    label: "⚖️ FIA Establishment", subject: "⚖️ FIA Act 1975", color: "#e74c3c",
+    label: "⚖️ FIA Establishment", subject: "⚖️ FIA Act 1974", color: "#e74c3c",
     qs: [
-      { q:"The FIA was established under which Act?", opts:["FIA Act 1975","FIA Act 1973","FIA Act 1974","FIA Act 1976"], ans:0 },
+      { q:"The FIA was established under which Act?", opts:["FIA Act 1975","FIA Act 1973","FIA Act 1974","FIA Act 1976"], ans:2 },
       { q:"The FIA Act was promulgated on?", opts:["13 Feb 1975","14 Feb 1975","15 Feb 1975","16 Feb 1975"], ans:0 },
       { q:"FIA works under which Ministry?", opts:["Ministry of Interior","Ministry of Law","Ministry of Defence","Ministry of Finance"], ans:0 },
       { q:"The head of FIA is called?", opts:["Director General","Inspector General","Commissioner","Superintendent"], ans:0 },
@@ -1661,7 +1666,7 @@ const TOPICS = {
     ]
   },
   fia_powers: {
-    label: "🔍 Powers & Functions", subject: "⚖️ FIA Act 1975", color: "#e74c3c",
+    label: "🔍 Powers & Functions", subject: "⚖️ FIA Act 1974", color: "#e74c3c",
     qs: [
       { q:"FIA has jurisdiction over?", opts:["All provinces of Pakistan","Only Islamabad","Only Punjab","Only Sindh"], ans:0 },
       { q:"FIA primary function is?", opts:["Criminal investigation in federal matters","Traffic control","Tax collection","Education"], ans:0 },
@@ -1691,7 +1696,7 @@ const TOPICS = {
     ]
   },
   fia_wings: {
-    label: "🏢 Wings & Structure", subject: "⚖️ FIA Act 1975", color: "#e74c3c",
+    label: "🏢 Wings & Structure", subject: "⚖️ FIA Act 1974", color: "#e74c3c",
     qs: [
       { q:"Primary role of FIA in immigration is?", opts:["Checking immigration violations","Issuing passports","Visa issuance","Airport security"], ans:0 },
       { q:"Cyber crime wing was established under?", opts:["PECA 2016","FIA Act 1975","Pakistan Penal Code","Constitution"], ans:0 },
@@ -1817,6 +1822,48 @@ function startTop40() {
   showQuestion();
 }
 
+
+// Full Mock Test — 50 mixed questions with 45 minute timer
+let mockTimer = null;
+function stopMockTimer() {
+  if (mockTimer) { clearInterval(mockTimer); mockTimer = null; }
+  const el = document.getElementById('mockTimer');
+  if (el) el.remove();
+}
+function startMockTest() {
+  if (typeof gtag === 'function') gtag('event','quiz_start',{event_category:'quiz',event_label:'mock50'});
+  const pools = Object.entries(TOPICS)
+    .filter(([key, t]) => !['top40','smart','mock'].includes(key) && t.qs && t.qs.length)
+    .map(([key, t]) => ({ key, qs: [...t.qs].sort(() => Math.random() - 0.5) }));
+  const mock = [];
+  let round = 0;
+  while (mock.length < 50 && pools.some(p => round < p.qs.length)) {
+    pools.forEach(p => { if (mock.length < 50 && round < p.qs.length) mock.push({ ...p.qs[round], _topic: p.key }); });
+    round++;
+  }
+  currentTopic = 'mock';
+  questions = mock.sort(() => Math.random() - 0.5);
+  current = 0; score = 0; answered = false; wrongAnswers = [];
+  TOPICS['mock'] = { label: '📝 Full Mock Test', subject: 'Mixed', color: '#10b981', qs: mock };
+  document.getElementById('screenPicker').classList.remove('active');
+  document.getElementById('screenQuestion').classList.add('active');
+  stopMockTimer();
+  const meta = document.querySelector('.quiz-meta');
+  const timerEl = document.createElement('span');
+  timerEl.id = 'mockTimer';
+  timerEl.style.cssText = 'font-family:monospace;font-weight:700;color:#10b981;';
+  meta.appendChild(timerEl);
+  let secondsLeft = 45 * 60;
+  const render = () => { timerEl.textContent = '⏱ ' + Math.floor(secondsLeft/60) + ':' + String(secondsLeft%60).padStart(2,'0'); if (secondsLeft <= 300) timerEl.style.color = '#e74c3c'; };
+  render();
+  mockTimer = setInterval(() => {
+    secondsLeft--;
+    if (secondsLeft <= 0) { stopMockTimer(); showResults(); return; }
+    render();
+  }, 1000);
+  showQuestion();
+}
+
 // Smart Mode — sirf 10 highest probability questions
 function startSmartMode() {
   if (typeof gtag === 'function') gtag('event','quiz_start',{event_category:'quiz',event_label:'smart'});
@@ -1900,6 +1947,7 @@ function openQuiz() {
   showPicker();
 }
 function closeQuiz() {
+  if (typeof stopMockTimer === 'function') stopMockTimer();
   document.getElementById('quizOverlay').classList.remove('active');
 }
 document.getElementById('quizOverlay').addEventListener('click', function(e) {
@@ -2039,6 +2087,7 @@ function nextQuestion() {
 }
 
 function showResults() {
+  if (typeof stopMockTimer === 'function') stopMockTimer();
   try {
     const saved = JSON.parse(localStorage.getItem('pakexam_progress') || '{}');
     const pctNow = Math.round((score / questions.length) * 100);
