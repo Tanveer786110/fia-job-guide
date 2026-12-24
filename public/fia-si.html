@@ -13,6 +13,15 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">  
 <title>FIA Sub Inspector 2026 Exam Preparation — AI Quiz, MCQs & Syllabus Pakistan</title>
 <meta name="description" content="FIA Sub Inspector 2026 exam preparation — AI-powered quiz, weakness detector aur expected questions. Pakistan ka smartest SI exam prep portal.">
+<link rel="canonical" href="https://fia-job-guide.onrender.com/fia-si.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PakExam Portal">
+<meta property="og:title" content="FIA Sub Inspector 2026 Exam Preparation — AI Quiz, MCQs &amp; Syllabus Pakistan">
+<meta property="og:description" content="FIA Sub Inspector 2026 exam preparation — AI-powered quiz, weakness detector aur expected questions. Pakistan ka smartest SI exam prep portal.">
+<meta property="og:url" content="https://fia-job-guide.onrender.com/fia-si.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FIA Sub Inspector 2026 Exam Preparation — AI Quiz, MCQs &amp; Syllabus Pakistan">
+<meta name="twitter:description" content="FIA Sub Inspector 2026 exam preparation — AI-powered quiz, weakness detector aur expected questions. Pakistan ka smartest SI exam prep portal.">
 <!-- ✅ Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LJSL60K4CH"></script>
 <script>
@@ -911,7 +920,7 @@ console.log('%cOwner: fia-job-guide.onrender.com', 'color:#8899b4;font-size:12px
 
   <div style="display:inline-block;background:rgba(0,0,0,0.3);border:1px solid rgba(201,162,39,0.2);border-radius:30px;padding:8px 20px;">
     <span style="font-size:12px;color:#8899b4;">Expected: </span>
-    <span style="color:#f0c84a;font-weight:800;font-size:13px;">June 2026 (Expected)</span>
+    <span style="color:#f0c84a;font-weight:800;font-size:13px;">Official announcement ka intezar</span>
     <span style="color:#8899b4;font-size:12px;"> — </span>
     <span id="cd-msg" style="color:#22c55e;font-weight:700;font-size:13px;">📚 Taiyari jari rakho!</span>
   </div>
@@ -919,16 +928,17 @@ console.log('%cOwner: fia-job-guide.onrender.com', 'color:#8899b4;font-size:12px
 
 <script>
 (function() {
-  const examDate = new Date('2026-06-20T09:00:00');
+  // Set this when the next official FIA exam date is announced, e.g. new Date('2027-01-01T09:00:00')
+  const examDate = null;
   function updateCountdown() {
     const now = new Date();
-    const diff = examDate - now;
+    const diff = examDate ? examDate - now : 0;
     if (diff <= 0) {
-      document.getElementById('cd-days').textContent = '0';
-      document.getElementById('cd-hours').textContent = '0';
-      document.getElementById('cd-mins').textContent = '0';
-      document.getElementById('cd-secs').textContent = '0';
-      document.getElementById('cd-msg').textContent = 'Exam ka din aa gaya! Best of luck! 🎯';
+      document.getElementById('cd-days').textContent = '--';
+      document.getElementById('cd-hours').textContent = '--';
+      document.getElementById('cd-mins').textContent = '--';
+      document.getElementById('cd-secs').textContent = '--';
+      document.getElementById('cd-msg').textContent = 'Next FIA recruitment ki official date ka intezar hy — taiyari jari rakho! 📚';
       return;
     }
     const days = Math.floor(diff / (1000*60*60*24));

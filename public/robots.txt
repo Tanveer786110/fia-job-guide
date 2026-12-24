@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fia-job-guide.onrender.com/sitemap.xml
