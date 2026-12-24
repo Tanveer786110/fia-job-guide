@@ -2002,7 +2002,6 @@ const TOPICS = {
       { q:"Who was the first Muslim Commander-in-Chief of Pakistan Army?", opts:["General Ayub Khan","General Musa Khan","General Yahya Khan","General Gul Hassan"], ans:0 },
       { q:"Who was the first Chief Minister of Punjab after 1947?", opts:["Iftikhar Hussain Khan Mamdot","Mumtaz Daultana","Feroz Khan Noon","Malik Khizar Hayat Tiwana"], ans:0 },
       { q:"Who was the first Baloch President of Pakistan?", opts:["Farooq Leghari","Ghulam Ishaq Khan","Asif Ali Zardari","Mamnoon Hussain"], ans:0 },
-      { q:"Who was the first Chief Election Commissioner of Pakistan?", opts:["Justice S.A. Rahman","Justice Fazal Akbar","Justice M.R. Kayani","Justice Qazi Faez Isa"], ans:0 },
       { q:"Who was the first Speaker of the National Assembly?", opts:["Maulvi Tamizuddin Khan","Abdul Wahab Khan","Fazlul Qadir Chaudhry","Zulfikar Ali Bhutto"], ans:0 },
       { q:"Who was known as 'Poet of the East'?", opts:["Allama Iqbal","Faiz Ahmad Faiz","Mirza Ghalib","Josh Malihabadi"], ans:0 },
       { q:"Who founded the 'Sindh Madressatul Islam' (Karachi)?", opts:["Hassan Ali Effendi","Sir Syed Ahmad Khan","Allama Iqbal","Maulana Shabbir Ahmad Usmani"], ans:0 },
@@ -2645,6 +2644,40 @@ function launchConfetti() {
     }, i * 20);
   }
 }
+
+// Computer basics topic (essential for Assistant / UDC / LDC)
+TOPIC_PROBABILITY['computer_basics'] = { pct: 85, label: "Computer & MS Office — Clerk posts ke liye lazmi" };
+TOPICS['computer_basics'] = {
+  label: "💻 Computer & MS Office", subject: "💻 Computer", color: "#38bdf8",
+  qs: [
+    { q:"CPU ka full form kya hai?", opts:["Central Processing Unit","Computer Personal Unit","Central Program Utility","Control Processing Unit"], ans:0 },
+    { q:"MS Word me document save karne ki shortcut key hai?", opts:["Ctrl+P","Ctrl+S","Ctrl+N","Ctrl+O"], ans:1 },
+    { q:"Excel me formula hamesha kis symbol se shuru hota hai?", opts:["#","@","=","$"], ans:2 },
+    { q:"RAM ka full form hai?", opts:["Read Access Memory","Random Access Memory","Rapid Access Machine","Read And Modify"], ans:1 },
+    { q:"Copy karne ki shortcut key hai?", opts:["Ctrl+V","Ctrl+X","Ctrl+C","Ctrl+Z"], ans:2 },
+    { q:"Paste karne ki shortcut key hai?", opts:["Ctrl+V","Ctrl+C","Ctrl+P","Ctrl+A"], ans:0 },
+    { q:"MS PowerPoint kis kaam ke liye use hota hai?", opts:["Spreadsheet","Presentation","Database","Email"], ans:1 },
+    { q:"Internet par website ka address kya kehlata hai?", opts:["IP only","URL","HTML","FTP"], ans:1 },
+    { q:"1 Kilobyte (KB) barabar hai?", opts:["100 bytes","512 bytes","1024 bytes","2048 bytes"], ans:2 },
+    { q:"Undo karne ki shortcut key hai?", opts:["Ctrl+Y","Ctrl+Z","Ctrl+U","Ctrl+B"], ans:1 },
+    { q:"Operating system ki misaal hai?", opts:["MS Word","Windows","Google Chrome","Excel"], ans:1 },
+    { q:"Email bhejne ke liye konsa protocol use hota hai?", opts:["HTTP","FTP","SMTP","POP only"], ans:2 },
+    { q:"Excel me rows aur columns ke intersection ko kehte hain?", opts:["Table","Cell","Sheet","Range"], ans:1 },
+    { q:"Print karne ki shortcut key hai?", opts:["Ctrl+P","Ctrl+R","Ctrl+T","Ctrl+D"], ans:0 },
+    { q:"Hard disk kis type ki memory hai?", opts:["Volatile","Primary","Secondary storage","Cache only"], ans:2 },
+    { q:"MS Word me text bold karne ki shortcut hai?", opts:["Ctrl+I","Ctrl+U","Ctrl+B","Ctrl+L"], ans:2 },
+    { q:"Browser ki misaal hai?", opts:["Google Chrome","MS Excel","Windows Explorer only","Notepad"], ans:0 },
+    { q:"PDF ka full form hai?", opts:["Portable Document Format","Printed Document File","Public Data Format","Program Document Format"], ans:0 },
+    { q:"Keyboard par F1 key aam tor par kis liye hoti hai?", opts:["Print","Help","Save","Refresh"], ans:1 },
+    { q:"Excel me SUM function kya karta hai?", opts:["Average nikalta hai","Numbers ko jama karta hai","Count karta hai","Sort karta hai"], ans:1 },
+    { q:"Virus se bachao ke liye konsa software use hota hai?", opts:["Antivirus","Compiler","Browser","Media player"], ans:0 },
+    { q:"Select All ki shortcut key hai?", opts:["Ctrl+S","Ctrl+A","Ctrl+E","Ctrl+W"], ans:1 },
+    { q:"Monitor kis type ka device hai?", opts:["Input","Output","Storage","Processing"], ans:1 },
+    { q:"MS Office me presentation file ki extension hai?", opts:[".docx",".xlsx",".pptx",".txt"], ans:2 },
+    { q:"Computer ka brain kise kaha jata hai?", opts:["RAM","Monitor","CPU","Hard disk"], ans:2 }
+  ]
+};
+
 
 // ============================================================
 // TOP 40 & SMART MODE
