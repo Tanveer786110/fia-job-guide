@@ -2472,7 +2472,7 @@ function startTop40() {
 
   document.getElementById('screenPicker').classList.remove('active');
   document.getElementById('screenQuestion').classList.add('active');
-  renderQuestion();
+  showQuestion();
 }
 
 // Smart Mode — sirf 10 highest probability questions
@@ -2497,7 +2497,7 @@ function startSmartMode() {
 
   document.getElementById('screenPicker').classList.remove('active');
   document.getElementById('screenQuestion').classList.add('active');
-  renderQuestion();
+  showQuestion();
 }
 
 // ============================================================
@@ -2621,11 +2621,14 @@ function showQuestion() {
 
   const optsEl = document.getElementById('qOpts');
   optsEl.innerHTML = '';
-  q.opts.forEach((opt, i) => {
+  // Shuffle options so the correct answer is not always in the same position.
+  const order = q.opts.map((_, i) => i).sort(() => Math.random() - 0.5);
+  const displayQ = { ...q, opts: order.map(i => q.opts[i]), ans: order.indexOf(q.ans) };
+  displayQ.opts.forEach((opt, i) => {
     const btn = document.createElement('button');
     btn.className = 'quiz-opt';
     btn.innerHTML = `<span class="opt-letter">${LETTERS[i]}</span><span>${opt}</span>`;
-    btn.onclick = () => selectAnswer(i, q.ans, q);
+    btn.onclick = () => selectAnswer(i, displayQ.ans, displayQ);
     optsEl.appendChild(btn);
   });
 
