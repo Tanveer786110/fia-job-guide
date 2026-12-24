@@ -854,6 +854,42 @@ console.log('%cOwner: fia-job-guide.onrender.com', 'color:#8899b4;font-size:12px
 // ─────────────────────────────────────────────────────────
 </script>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "FIA ASI 2026 Exam Preparation — AI Quiz, MCQs & Syllabus Pakistan",
+      "url": "https://fia-job-guide.onrender.com/fia-asi.html",
+      "description": "FIA ASI 2026 exam preparation — AI-powered quiz, weakness detector aur expected questions. Pakistan ka smartest Assistant Sub Inspector exam prep portal.",
+      "inLanguage": "en-PK",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "PakExam Portal",
+        "url": "https://fia-job-guide.onrender.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://fia-job-guide.onrender.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "FIA ASI 2026 Exam Preparation — AI Quiz, MCQs & Syllabus Pakistan",
+          "item": "https://fia-job-guide.onrender.com/fia-asi.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <!-- Back to Home Bar -->
@@ -2611,6 +2647,7 @@ function launchConfetti() {
 
 // Top 40 — highest probability questions across all topics
 function startTop40() {
+  if (typeof gtag === 'function') gtag('event','quiz_start',{event_category:'quiz',event_label:'top40'});
   const top40 = [];
   // Probability ke hisaab se sort karo — highest pehle
   const sortedTopics = Object.entries(TOPIC_PROBABILITY)
@@ -2643,6 +2680,7 @@ function startTop40() {
 
 // Smart Mode — sirf 10 highest probability questions
 function startSmartMode() {
+  if (typeof gtag === 'function') gtag('event','quiz_start',{event_category:'quiz',event_label:'smart'});
   const smartQs = [];
   const sortedTopics = Object.entries(TOPIC_PROBABILITY)
     .sort((a, b) => b[1].pct - a[1].pct);
@@ -2742,6 +2780,7 @@ function showPicker() {
 
 function startQuiz() {
   if (!currentTopic) return;
+  if (typeof gtag === 'function') gtag('event','quiz_start',{event_category:'quiz',event_label:currentTopic});
   const topic = TOPICS[currentTopic];
   questions = [...topic.qs].sort(() => Math.random() - 0.5).slice(0, Math.min(topic.qs.length, 25));
   current = 0;
@@ -2846,6 +2885,7 @@ function nextQuestion() {
 }
 
 function showResults() {
+  if (typeof gtag === 'function') gtag('event','quiz_complete',{event_category:'quiz',event_label:currentTopic,value:score});
   document.querySelectorAll('.quiz-screen').forEach(s => s.classList.remove('active'));
   document.getElementById('screenResults').classList.add('active');
 
@@ -2877,6 +2917,7 @@ function showResults() {
 }
 
 async function getAIAnalysis() {
+  if (typeof gtag === 'function') gtag('event','ai_analysis',{event_category:'quiz',event_label:currentTopic});
   const btn = document.getElementById('btnAI');
   btn.disabled = true;
   btn.textContent = '⏳ Analyzing...';
@@ -2948,5 +2989,13 @@ async function getAIAnalysis() {
   <button onclick="openQuiz()" style="background:linear-gradient(135deg,#c9a227,#f0c84a);color:#0a1628;border:none;padding:9px 18px;border-radius:50px;font-weight:800;font-size:12px;cursor:pointer;white-space:nowrap;flex-shrink:0;">🎯 Quiz</button>
 </div>
 
+<!-- Internal navigation for SEO and easy browsing -->
+<nav aria-label="PakExam Portal pages" style="background:#060d1f;border-top:1px solid rgba(201,162,39,0.2);padding:24px 16px 90px;text-align:center;font-size:13px;">
+  <a href="index.html" style="color:#f0c84a;margin:0 10px;">Home</a>
+  <a href="fia-si.html" style="color:#f0c84a;margin:0 10px;">FIA Sub-Inspector</a>
+  <a href="fia-asi.html" style="color:#f0c84a;margin:0 10px;">FIA ASI</a>
+  <a href="fia-constable.html" style="color:#f0c84a;margin:0 10px;">FIA Constable</a>
+  <a href="past-papers.html" style="color:#f0c84a;margin:0 10px;">Past Papers</a>
+</nav>
 </body>
 </html>
