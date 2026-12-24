@@ -54,6 +54,18 @@ app.get('/sitemap.xml', (req, res) => {
     <loc>https://fia-job-guide.onrender.com/past-papers.html</loc>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://fia-job-guide.onrender.com/fia-assistant.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fia-job-guide.onrender.com/fia-udc.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://fia-job-guide.onrender.com/fia-ldc.html</loc>
+    <priority>0.8</priority>
+  </url>
 </urlset>`);
 });
 
