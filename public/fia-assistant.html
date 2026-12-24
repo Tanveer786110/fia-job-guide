@@ -1910,6 +1910,21 @@ document.getElementById('quizOverlay').addEventListener('click', function(e) {
 // QUIZ FLOW
 // ============================================================
 function showPicker() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('pakexam_progress') || '{}');
+    let el = document.getElementById('progressSummary');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'progressSummary';
+      el.style.cssText = 'background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.35);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:12px;color:#e8edf5;text-align:center;';
+      const picker = document.getElementById('screenPicker');
+      picker.insertBefore(el, picker.children[1] || null);
+    }
+    if (saved._last) {
+      el.style.display = 'block';
+      el.textContent = '📈 Tumhara last quiz: ' + saved._last.score + '/' + saved._last.total + ' (' + saved._last.pct + '%) — ' + saved._last.date + '. Aaj is se behtar karo!';
+    } else el.style.display = 'none';
+  } catch (e) {}
   document.querySelectorAll('.quiz-screen').forEach(s => s.classList.remove('active'));
   document.getElementById('screenPicker').classList.add('active');
   buildCatGrid();
@@ -2024,6 +2039,14 @@ function nextQuestion() {
 }
 
 function showResults() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('pakexam_progress') || '{}');
+    const pctNow = Math.round((score / questions.length) * 100);
+    const prev = saved[currentTopic];
+    if (!prev || pctNow > prev.pct) saved[currentTopic] = { score, total: questions.length, pct: pctNow, date: new Date().toISOString().slice(0,10) };
+    saved._last = { topic: currentTopic, score, total: questions.length, pct: pctNow, date: new Date().toISOString().slice(0,10) };
+    localStorage.setItem('pakexam_progress', JSON.stringify(saved));
+  } catch (e) {}
   if (typeof gtag === 'function') gtag('event','quiz_complete',{event_category:'quiz',event_label:currentTopic,value:score});
   document.querySelectorAll('.quiz-screen').forEach(s => s.classList.remove('active'));
   document.getElementById('screenResults').classList.add('active');
