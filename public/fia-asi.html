@@ -1822,14 +1822,14 @@ document.addEventListener('DOMContentLoaded', function() {
 // ── PROBABILITY MAP — FIA past papers 2014-2024 analysis se ──
 const TOPIC_PROBABILITY = {
   pak_constitution:  { pct: 95, label: "Constitutional History — Har paper mein aata hai" },
-  pak_dates:         { pct: 90, label: "Key Dates — Bahut zyada repeat hote hain" },
+  pak_history:         { pct: 90, label: "Key Dates — Bahut zyada repeat hote hain" },
   pak_geography:     { pct: 72, label: "Pakistan Geography — Medium chance" },
   pak_leaders:       { pct: 80, label: "Leaders & Personalities — Frequently aata hai" },
-  isl_ghazwat:       { pct: 92, label: "Ghazwat — 100% frequency in past papers" },
-  isl_quran:         { pct: 90, label: "Quran Facts — Har paper mein guaranteed" },
-  isl_pillars:       { pct: 85, label: "Pillars & Worship — High chance" },
-  isl_sahaba:        { pct: 80, label: "Sahaba & Caliphs — Regular aata hai" },
-  isl_dates:         { pct: 75, label: "Islamic Dates — Medium-High chance" },
+  islam_ghazwat:       { pct: 92, label: "Ghazwat — 100% frequency in past papers" },
+  islam_quran:         { pct: 90, label: "Quran Facts — Har paper mein guaranteed" },
+  islam_pillars:       { pct: 85, label: "Pillars & Worship — High chance" },
+  islam_sahaba:        { pct: 80, label: "Sahaba & Caliphs — Regular aata hai" },
+  islam_calendar:         { pct: 75, label: "Islamic Dates — Medium-High chance" },
   eng_synonyms:      { pct: 90, label: "Synonyms — Same pool baar baar recycle hoti hai" },
   eng_antonyms:      { pct: 88, label: "Antonyms — Very high repeat rate" },
   eng_idioms:        { pct: 85, label: "Idioms — Same 100-150 idioms rotate karte hain" },
@@ -1840,8 +1840,8 @@ const TOPIC_PROBABILITY = {
   gk_science:        { pct: 85, label: "Science & Inventions — Recycled facts" },
   gk_body:           { pct: 80, label: "Human Body — Frequently tested" },
   math_percentage:   { pct: 82, label: "Percentage & Profit — Regular pattern" },
-  math_speed:        { pct: 78, label: "Speed, Work & Time — Common in SI papers" },
-  math_ratio:        { pct: 70, label: "Ratios & Averages — Medium chance" },
+  math_work_speed:        { pct: 78, label: "Speed, Work & Time — Common in SI papers" },
+  math_ratios:        { pct: 70, label: "Ratios & Averages — Medium chance" },
   fia_establishment: { pct: 96, label: "FIA Act — NEW 2026, 10 free marks!" },
   fia_powers:        { pct: 94, label: "FIA Powers — Critical for 2026 paper" },
   fia_wings:         { pct: 88, label: "FIA Structure — High chance in 2026" },
@@ -2616,14 +2616,17 @@ function startTop40() {
   const sortedTopics = Object.entries(TOPIC_PROBABILITY)
     .sort((a, b) => b[1].pct - a[1].pct);
 
-  sortedTopics.forEach(([key]) => {
-    if (TOPICS[key] && top40.length < 40) {
-      const qs = TOPICS[key].qs.slice(0, Math.ceil(40 / sortedTopics.length));
-      qs.forEach(q => {
-        if (top40.length < 40) top40.push({...q, _topic: key});
-      });
-    }
-  });
+  // Round-robin across topics until we really have 40 questions.
+  const pools = sortedTopics
+    .filter(([key]) => TOPICS[key] && TOPICS[key].qs.length)
+    .map(([key]) => ({ key, qs: [...TOPICS[key].qs].sort(() => Math.random() - 0.5) }));
+  let round = 0;
+  while (top40.length < 40 && pools.some(p => round < p.qs.length)) {
+    pools.forEach(p => {
+      if (top40.length < 40 && round < p.qs.length) top40.push({ ...p.qs[round], _topic: p.key });
+    });
+    round++;
+  }
 
   // Quiz shuru karo
   currentTopic = 'top40';
@@ -2642,15 +2645,16 @@ function startTop40() {
 function startSmartMode() {
   const smartQs = [];
   const sortedTopics = Object.entries(TOPIC_PROBABILITY)
-    .sort((a, b) => b[1].pct - a[1].pct)
-    .slice(0, 10); // Top 10 topics
+    .sort((a, b) => b[1].pct - a[1].pct);
 
-  sortedTopics.forEach(([key]) => {
+  // One question from each highest-probability topic, until we have 10.
+  for (const [key] of sortedTopics) {
+    if (smartQs.length >= 10) break;
     if (TOPICS[key] && TOPICS[key].qs.length > 0) {
       const randomQ = TOPICS[key].qs[Math.floor(Math.random() * TOPICS[key].qs.length)];
       smartQs.push({...randomQ, _topic: key});
     }
-  });
+  }
 
   currentTopic = 'smart';
   questions = smartQs;
@@ -2682,7 +2686,7 @@ function buildCatGrid() {
   grid.innerHTML = '';
 
   const subjects = {};
-  Object.entries(TOPICS).forEach(([key, topic]) => {
+  Object.entries(TOPICS).filter(([key]) => key !== 'top40' && key !== 'smart').forEach(([key, topic]) => {
     if (!subjects[topic.subject]) subjects[topic.subject] = [];
     subjects[topic.subject].push([key, topic]);
   });
