@@ -106,6 +106,10 @@ app.get('/sitemap.xml', (req, res) => {
     <loc>https://fia-job-guide.onrender.com/practice-paper-ldc.pdf</loc>
     <priority>0.5</priority>
   </url>
+  <url>
+    <loc>https://fia-job-guide.onrender.com/fia-act-mcqs.html</loc>
+    <priority>0.7</priority>
+  </url>
 </urlset>`);
 });
 
