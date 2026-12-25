@@ -66,6 +66,46 @@ app.get('/sitemap.xml', (req, res) => {
     <loc>https://fia-job-guide.onrender.com/fia-ldc.html</loc>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://fia-job-guide.onrender.com/about.html</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://fia-job-guide.onrender.com/privacy-policy.html</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://fia-job-guide.onrender.com/contact.html</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://fia-job-guide.onrender.com/disclaimer.html</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://fia-job-guide.onrender.com/practice-paper-si.pdf</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://fia-job-guide.onrender.com/practice-paper-asi.pdf</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://fia-job-guide.onrender.com/practice-paper-constable.pdf</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://fia-job-guide.onrender.com/practice-paper-assistant.pdf</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://fia-job-guide.onrender.com/practice-paper-udc.pdf</loc>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://fia-job-guide.onrender.com/practice-paper-ldc.pdf</loc>
+    <priority>0.5</priority>
+  </url>
 </urlset>`);
 });
 
