@@ -44,7 +44,7 @@ body{font-family:'IBM Plex Sans',sans-serif;background:var(--navy);color:var(--t
 .nav{position:relative;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:20px 40px;border-bottom:1px solid rgba(201,162,39,0.1);backdrop-filter:blur(10px);background:rgba(6,13,31,0.8);animation:fadeIn 0.6s ease;}
 .nav-logo{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:700;color:var(--gold-light);letter-spacing:2px;text-decoration:none;display:flex;align-items:center;gap:10px;}
 .nav-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 2s ease-in-out infinite;}
-.nav-badge{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:1px;background:rgba(201,162,39,0.08);border:1px solid var(--border);padding:4px 12px;border-radius:20px;}
+.nav-badge{white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:1px;background:rgba(201,162,39,0.08);border:1px solid var(--border);padding:4px 12px;border-radius:20px;}
 
 /* HERO */
 .hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(160deg,#030810 0%,#0a1628 40%,#0f2244 100%);}
@@ -141,6 +141,7 @@ footer{background:#030810;border-top:1px solid rgba(201,162,39,0.15);padding:40p
   .agency-posts{margin-left:0;text-align:center;}
   .posts-grid{grid-template-columns:1fr;}
 }
+@media (max-width:480px){.nav-badge{display:none;}}
 </style>
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LJSL60K4CH"></script>
