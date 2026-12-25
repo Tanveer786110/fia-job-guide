@@ -848,16 +848,6 @@ document.addEventListener('dragstart', function(e) {
   return false;
 });
 
-// DevTools detection - redirect if opened
-(function() {
-  const threshold = 160;
-  setInterval(function() {
-    if (window.outerWidth - window.innerWidth > threshold ||
-        window.outerHeight - window.innerHeight > threshold) {
-      document.body.innerHTML = '<div style="background:#0a1628;color:#c9a227;height:100vh;display:flex;align-items:center;justify-content:center;font-family:monospace;font-size:18px;text-align:center;padding:20px;">⚠️ Access Denied<br><small style="color:#8899b4;font-size:13px;display:block;margin-top:10px;">Developer tools detected.<br>Please close and reload.</small></div>';
-    }
-  }, 1000);
-})();
 
 // Watermark console warning
 console.log('%c⛔ WARNING!', 'color:red;font-size:40px;font-weight:bold;');
