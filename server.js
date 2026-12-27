@@ -123,6 +123,7 @@ app.get('/sitemap.xml', (req, res) => {
   <url><loc>https://fia-job-guide.onrender.com/mathematics-mcqs.html</loc></url>
   <url><loc>https://fia-job-guide.onrender.com/islamiyat-mcqs.html</loc></url>
   <url><loc>https://fia-job-guide.onrender.com/current-affairs-mcqs.html</loc></url>
+  <url><loc>https://fia-job-guide.onrender.com/topics.html</loc><priority>0.9</priority></url>
 </urlset>`);
 });
 
