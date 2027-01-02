@@ -124,6 +124,7 @@ app.get('/sitemap.xml', (req, res) => {
   <url><loc>https://fia-job-guide.onrender.com/islamiyat-mcqs.html</loc></url>
   <url><loc>https://fia-job-guide.onrender.com/current-affairs-mcqs.html</loc></url>
   <url><loc>https://fia-job-guide.onrender.com/current-affairs-december-2026.html</loc></url>
+  <url><loc>https://fia-job-guide.onrender.com/current-affairs-january-2027.html</loc></url>
   <url><loc>https://fia-job-guide.onrender.com/topics.html</loc><priority>0.9</priority></url>
   <url><loc>https://fia-job-guide.onrender.com/fia-interview.html</loc><priority>0.7</priority></url>
 </urlset>`);
